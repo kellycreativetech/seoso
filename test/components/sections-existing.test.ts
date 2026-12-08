@@ -92,3 +92,8 @@ test("rich text without a heading has no top rule", async () => {
   expect(bare).not.toContain("border-t-2");
   expect(headed).toContain("border-t-2");
 });
+
+test("highlight band headings set italic words in the logo blue, like the masthead", async () => {
+  const html = await render(HighlightBand, { section: { type: "highlightBand", heading: "I’m with the *Symphony*", buttons: [] }, index: 0 });
+  expect(html).toMatch(/<h2[^>]*class="[^"]*\[&amp;_em\]:text-primary[^"]*"[^>]*>.*<em>Symphony<\/em>/s);
+});

@@ -77,7 +77,7 @@ effect on an existing page) until it restarts. Cloudflare builds are unaffected 
 
 1. `npm test`, `npm run check` and `npm run build` all pass.
 2. UI changes: run the daisyUI Blueprint Quality Inspector (below) until it reports no errors, then look at the
-   rendered page at a desktop **and** a mobile width, light and dark.
+   rendered page at a desktop **and** a mobile width.
 3. Component, schema or CMS changes: **check the CMS live preview still works** (see "Live preview").
 4. Smoke-test every route you touched with `curl -s -o /dev/null -w '%{http_code}'`.
 5. This file and `README.md` still describe the code.
@@ -126,7 +126,7 @@ route, update it there too.
   people, contacts, venues, gallery, video, textMedia, cardGrid, testimonials, ctaBand, faq, stats, logos,
   simpleText, snippet.
 - **Text pages** use the **Simple text column** block (`simpleText`, `sections/SimpleText.astro`): eyebrow,
-  `title`, `intro`, optional `image`, Markdown `body`. It draws its own black title band over a white body, both in
+  `title`, `intro`, optional `image`, Markdown `body`. It draws its own black title band over a near-black body, both in
   the long-form text column (cols 4–11, 62ch); the title is the page's `h1` when the block is first. There is one
   page type (Pages) — no separate "basic page" collection. `about` uses it; `donate` keeps a Masthead because of
   its buttons.
@@ -209,44 +209,47 @@ least POST a sample to `/api/preview` (`-H 'Origin: http://localhost:4321'`) and
 The homepage is the reference for every page:
 
 - **Classy**, with a best-practice typographic scale; works on all screen sizes.
+- **Dark all the time.** There is no light mode: one daisyUI theme, `seoso-dark`, used whatever the visitor's
+  system setting (`test/theme.test.ts`). Never add a light theme, `prefers-color-scheme` rules or a theme switcher.
 - **Colors: black, white, and the logo blue only.** No glassy/frosted cards, no gradients-as-decoration, no rounded
   "SaaS" cards, no shadows. Square corners everywhere.
 - **Display type:** Newsreader (variable serif with true italics). Italic words in headings are set in the serif
-  italic (often in logo blue on black). **Body type:** Source Sans 3, 18px.
-- Black "stage" sections (header, masthead, highlight bands, detail headers, footer) alternate with white content
-  sections. Content sits on a 12-column measure, max width 74rem (`ui/Container.astro`).
+  italic in logo blue (`[&_em]:font-normal [&_em]:text-primary [&_em]:italic` — Masthead, Highlight band, Simple
+  text column). **Body type:** Source Sans 3, 18px.
+- Pure-black "stage" sections (header, masthead, highlight bands, detail headers, footer) alternate with near-black
+  base sections (`base-100` #0b0c0d). Content sits on a 12-column measure, max width 74rem (`ui/Container.astro`).
 - Section backgrounds are set in `PageBuilder.astro`, not in section components: a "stage" wrapper gets
   `data-theme="seoso-dark"` + `bg-neutral`, which scopes the dark palette onto pure black. Default: `hero` and
   `highlightBand` are stage. The home page (`rotateTones`): first two sections black, then base / black alternate.
   Blocks that can land on either tone must use `base-*` colors and the `brandOnBase` / `outlineOnBase` buttons.
 - Navigation comes from `settings/navigation.json`, plus the Donate button from `settings/site.json`.
 
-| Token | `seoso` (light) | `seoso-dark` | Use |
-| --- | --- | --- | --- |
-| `primary` | `#13a9e1` | `#13a9e1` | Logo blue: buttons, graphic use, italic emphasis/eyebrows **on black** |
-| `secondary` | `#0a6d93` | `#3dbdee` | Blue for small text and links **on white** (contrast) |
-| `neutral` / `-content` | `#000` / `#fff` | same | Black stage sections |
-| `base-100/200/300` | `#fff` / `#f4f6f7` / `#dfe3e6` | `#0b0c0d` / `#141618` / `#262a2d` | Surfaces, rules |
-| `base-content` | `#0a0a0a` | `#f4f6f7` | Text |
-| Radius / `--border` / `--depth` / `--noise` | `0` / `1.5px` / `0` / `0` | same | Square, flat |
+| Token (`seoso-dark`) | Value | Use |
+| --- | --- | --- |
+| `primary` | `#13a9e1` | Logo blue: buttons, graphic use, italic emphasis, eyebrows on stage |
+| `secondary` | `#3dbdee` | Lighter blue for small text and links |
+| `neutral` / `-content` | `#000` / `#fff` | Black stage sections |
+| `base-100/200/300` | `#0b0c0d` / `#141618` / `#262a2d` | Surfaces, rules |
+| `base-content` | `#f4f6f7` | Text |
+| Radius / `--border` / `--depth` / `--noise` | `0` / `1.5px` / `0` / `0` | Square, flat |
 
 Measured contrast (WCAG 2, text on background; AA needs 4.5:1, large text 3:1):
 
-| Pair | `seoso` | `seoso-dark` |
-| --- | --- | --- |
-| base-content on base-100 | 19.8:1 | 18.1:1 |
-| base-content/70 on base-100 | 7.6:1 | 9.0:1 |
-| base-content on base-200 | 18.3:1 | 16.7:1 |
-| secondary on base-100 (links, eyebrows) | 5.8:1 | 9.1:1 |
-| secondary on base-200 | 5.3:1 | 8.4:1 |
-| primary on neutral (italics, eyebrows on black) | 7.8:1 | 7.8:1 |
-| neutral-content on neutral | 21.0:1 | 21.0:1 |
-| neutral-content/90 on neutral (leads) | 16.7:1 | 16.7:1 |
-| primary-content on primary (brand button) | 7.8:1 | 7.8:1 |
-| warning-content on warning (CMS preview notice) | **4.2:1** (below AA) | 11.1:1 |
+| Pair | Ratio |
+| --- | --- |
+| base-content on base-100 | 18.1:1 |
+| base-content/70 on base-100 | 9.0:1 |
+| base-content on base-200 | 16.7:1 |
+| secondary on base-100 (links, eyebrows) | 9.1:1 |
+| secondary on base-200 | 8.4:1 |
+| primary on base-100 (italics in base sections) | 7.3:1 |
+| primary on neutral (italics, eyebrows on black) | 7.8:1 |
+| neutral-content on neutral | 21.0:1 |
+| neutral-content/90 on neutral (leads) | 16.7:1 |
+| primary-content on primary (brand button) | 7.8:1 |
+| warning-content on warning (CMS preview notice) | 11.1:1 |
 
-Re-measure any new pair before using it. The light warning pair is only used for the CMS preview's
-"couldn't be previewed" notice; darken `--color-warning` in the `seoso` theme if it is ever used on the site.
+Re-measure any new pair before using it.
 
 Type scale (major third on 18px), Tailwind `@theme` tokens in `src/styles/global.css`: `text-small` 0.889rem ·
 `text-body` 1.125rem · `text-lead` 1.406rem · `text-title` 1.758rem · `text-h3` 2.197rem · `text-h2` 2.747rem ·
@@ -269,8 +272,8 @@ Recurring patterns — reuse the components rather than restyling:
   the YouTube watch page with `data-youtube-id` and use YouTube's `hqdefault.jpg` as the thumbnail. Videos play
   through youtube-nocookie and load only while their slide is shown. Without JS every link still works.
 
-Two themes, `seoso` (default) and `seoso-dark` (`prefersdark`), both in `global.css`. Do not add a theme switcher
-or more themes unless asked.
+One theme, `seoso-dark` (`default: true`), in `global.css`. Stage wrappers still set `data-theme="seoso-dark"`
+(harmless; it names the only theme).
 
 ## daisyUI rules (mandatory)
 

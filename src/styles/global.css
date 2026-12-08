@@ -9,50 +9,11 @@
   themes: false;
 }
 
-/* SEOSO: black, white and the logo blue. Square corners, no depth or glass. */
-@plugin "daisyui/theme" {
-  name: "seoso";
-  default: true;
-  prefersdark: false;
-  color-scheme: light;
-
-  --color-base-100: #ffffff;
-  --color-base-200: #f4f6f7;
-  --color-base-300: #dfe3e6;
-  --color-base-content: #0a0a0a;
-  --color-primary: #13a9e1;
-  --color-primary-content: #000000;
-  --color-secondary: #0a6d93;
-  --color-secondary-content: #ffffff;
-  --color-accent: #13a9e1;
-  --color-accent-content: #000000;
-  --color-neutral: #000000;
-  --color-neutral-content: #ffffff;
-  --color-info: #0a6d93;
-  --color-info-content: #ffffff;
-  --color-success: #1f7a4d;
-  --color-success-content: #ffffff;
-  --color-warning: #b26b00;
-  --color-warning-content: #ffffff;
-  --color-error: #b3261e;
-  --color-error-content: #ffffff;
-
-  --radius-selector: 0rem;
-  --radius-field: 0rem;
-  --radius-box: 0rem;
-
-  --size-selector: 0.25rem;
-  --size-field: 0.28125rem;
-
-  --border: 1.5px;
-
-  --depth: 0;
-  --noise: 0;
-}
-
+/* SEOSO: black, white and the logo blue. Square corners, no depth or glass. Dark all the time: one theme, used
+   whatever the visitor's system setting. */
 @plugin "daisyui/theme" {
   name: "seoso-dark";
-  default: false;
+  default: true;
   prefersdark: true;
   color-scheme: dark;
 
