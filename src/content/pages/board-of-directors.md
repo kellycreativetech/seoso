@@ -7,7 +7,7 @@ sections:
     lead: We are hoping to have a 2026-2027 season with a full symphony, possibly commencing with a holiday concert in Brown Chapel in December of 2026. We might operate with a December/May pattern for symphony concerts while we seek funding. We will continue scheduling SEOSO Strings performances while we prepare for the larger symphony concerts.
   - type: people
     eyebrow: Leadership
-    heading: Board *officers*
+    heading: Board of Directors
     people:
       - name: Dan McNeilis
         role: President
@@ -17,8 +17,10 @@ sections:
         role: Treasurer
       - name: Bethany Kelly
         role: Secretary
-      - name: LeAnne Bader-Mock
-        role: Chief Development Officer
+      - name: Joel Kurtz
+      - name: Judy Mueser
+      - name: Renee Show
+      - name: Emmeline Wharton
   - type: richText
     eyebrow: Serving on the board
     heading: Role of *Directors*

@@ -16,7 +16,7 @@ sections:
         email: bethanyjeankelly@gmail.com
   - type: people
     eyebrow: Leadership
-    heading: Board *officers*
+    heading: Board of Directors
     people:
       - name: Dan McNeilis
         role: President
@@ -26,6 +26,8 @@ sections:
         role: Treasurer
       - name: Bethany Kelly
         role: Secretary
-      - name: LeAnne Bader-Mock
-        role: Chief Development Officer
+      - name: Joel Kurtz
+      - name: Judy Mueser
+      - name: Renee Show
+      - name: Emmeline Wharton
 ---
